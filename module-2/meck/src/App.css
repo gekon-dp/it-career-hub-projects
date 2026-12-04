@@ -1,0 +1,49 @@
+:root {
+  --bg: #0f1115;
+  --surface: #171a21;
+  --surface-elevated: #1e232d;
+  --text: #f3f5f8;
+  --text-muted: #9aa3b2;
+  --accent: #6366f1;
+  --accent-hover: #4f46e5;
+  --border: rgba(255, 255, 255, 0.09);
+  --danger: #ef4444;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --container-max: 960px;
+  --transition: 0.2s ease;
+}
+
+body {
+  font-family:
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.main {
+  flex: 1;
+  padding: 32px 0 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
