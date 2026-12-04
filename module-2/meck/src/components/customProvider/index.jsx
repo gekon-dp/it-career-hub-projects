@@ -36,6 +36,18 @@ export function CustomProvider({ children }) {
     }
   }, []);
 
+  const deletePost = useCallback(async (id) => {
+    setError(null);
+    try {
+      await axios.delete(`${API_URL}/${id}`);
+      setPosts((prevPosts) => prevPosts.filter((item) => item.id !== id));
+    } catch (err) {
+      setError("Не удалось удалить пост");
+      console.error("Ошибка удаления поста:", err);
+      throw err;
+    }
+  }, []);
+
   useEffect(() => {
     fetchPosts();
   }, [fetchPosts]);
@@ -48,6 +60,7 @@ export function CustomProvider({ children }) {
         error,
         fetchPosts,
         createPost,
+        deletePost,
       }}>
       {children}
     </PostsContext.Provider>
