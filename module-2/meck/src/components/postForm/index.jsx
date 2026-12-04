@@ -38,54 +38,55 @@ export function PostForm() {
         className={styles.form}
         onSubmit={handleSubmit(onSubmit)}
         noValidate>
-        <div className={styles.formBody}>
+        <div className={styles.formHeader}>
           <div className={styles.avatar} aria-hidden="true">
             <i className="fa-regular fa-user" />
           </div>
+          <span className={styles.authorLabel}>Новый автор</span>
+        </div>
 
-          <div className={styles.fields}>
-            <div className={styles.field}>
-              <label htmlFor="post-title" className={styles.label}>
-                Заголовок
-              </label>
-              <input
-                id="post-title"
-                type="text"
-                placeholder="Заголовок"
-                className={`${styles.input} ${errors.title ? styles.inputError : ""}`}
-                {...register("title", {
-                  required: "Введите заголовок поста",
-                  minLength: {
-                    value: 2,
-                    message: "Минимум 2 символа",
-                  },
-                })}
-              />
-              {errors.title && (
-                <span className={styles.errorText}>{errors.title.message}</span>
-              )}
-            </div>
+        <div className={styles.fields}>
+          <div className={styles.field}>
+            <label htmlFor="post-title" className={styles.label}>
+              Заголовок
+            </label>
+            <input
+              id="post-title"
+              type="text"
+              placeholder="Заголовок"
+              className={`${styles.input} ${errors.title ? styles.inputError : ""}`}
+              {...register("title", {
+                required: "Введите заголовок поста",
+                minLength: {
+                  value: 2,
+                  message: "Минимум 2 символа",
+                },
+              })}
+            />
+            {errors.title && (
+              <span className={styles.errorText}>{errors.title.message}</span>
+            )}
+          </div>
 
-            <div className={styles.field}>
-              <label htmlFor="post-text" className={styles.label}>
-                Текст поста
-              </label>
-              <textarea
-                id="post-text"
-                placeholder="Введите текст..."
-                className={`${styles.textarea} ${errors.text ? styles.inputError : ""}`}
-                {...register("text", {
-                  required: "Введите текст поста",
-                  minLength: {
-                    value: 3,
-                    message: "Минимум 3 символа",
-                  },
-                })}
-              />
-              {errors.text && (
-                <span className={styles.errorText}>{errors.text.message}</span>
-              )}
-            </div>
+          <div className={styles.field}>
+            <label htmlFor="post-text" className={styles.label}>
+              Текст поста
+            </label>
+            <textarea
+              id="post-text"
+              placeholder="Введите текст..."
+              className={`${styles.textarea} ${errors.text ? styles.inputError : ""}`}
+              {...register("text", {
+                required: "Введите текст поста",
+                minLength: {
+                  value: 3,
+                  message: "Минимум 3 символа",
+                },
+              })}
+            />
+            {errors.text && (
+              <span className={styles.errorText}>{errors.text.message}</span>
+            )}
           </div>
         </div>
 
