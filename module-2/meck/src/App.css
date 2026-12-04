@@ -42,8 +42,21 @@ body {
 
 .main {
   flex: 1;
-  padding: 32px 0 64px;
+  padding: 32px 0 56px;
   display: flex;
   flex-direction: column;
   gap: 32px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(320px, 1fr);
+  align-items: start;
+  gap: 28px;
+}
+
+@media (max-width: 960px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
 }
