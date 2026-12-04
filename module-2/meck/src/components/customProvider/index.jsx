@@ -23,6 +23,19 @@ export function CustomProvider({ children }) {
     }
   }, []);
 
+  const createPost = useCallback(async ({ title, text }) => {
+    setError(null);
+    try {
+      const { data } = await axios.post(API_URL, { title, text });
+      setPosts((prevPosts) => [data, ...prevPosts]);
+      return data;
+    } catch (err) {
+      setError("Не удалось создать пост");
+      console.error("Ошибка создания поста:", err);
+      throw err;
+    }
+  }, []);
+
   useEffect(() => {
     fetchPosts();
   }, [fetchPosts]);
@@ -34,6 +47,7 @@ export function CustomProvider({ children }) {
         isLoading,
         error,
         fetchPosts,
+        createPost,
       }}>
       {children}
     </PostsContext.Provider>
