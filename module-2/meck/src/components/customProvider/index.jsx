@@ -14,7 +14,8 @@ export function CustomProvider({ children }) {
     setError(null);
     try {
       const { data } = await axios.get(API_URL);
-      setPosts(data);
+      const sortedPosts = [...data].sort((a, b) => Number(b.id) - Number(a.id));
+      setPosts(sortedPosts);
     } catch (err) {
       setError("Не удалось загрузить посты с сервера");
       console.error("Ошибка загрузки постов:", err);
