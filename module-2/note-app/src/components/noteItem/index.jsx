@@ -2,9 +2,17 @@ import { connect } from "react-redux";
 import { deleteNote } from "../../redux/actions";
 import styles from "./styles.module.css";
 
-const NoteItem = ({ note, deleteNote, setEditingNoteId }) => {
+const NoteItem = ({
+  note,
+  deleteNote,
+  setEditingNoteId,
+  viewMode = "grid",
+}) => {
   return (
-    <article className={styles.card}>
+    <article
+      className={`${styles.card} ${
+        viewMode === "list" ? styles.listCard : ""
+      }`}>
       <div className={styles.content}>
         <h3 className={styles.title}>{note.title}</h3>
         <p className={styles.text}>{note.content}</p>

@@ -6,6 +6,7 @@ import styles from "./styles.module.css";
 
 const NoteList = ({ notes }) => {
   const [editingNoteId, setEditingNoteId] = useState(null);
+  const [viewMode, setViewMode] = useState("grid"); // 'grid' | 'list'
 
   return (
     <section className={styles.wrapper}>
@@ -16,8 +17,80 @@ const NoteList = ({ notes }) => {
 
       <div className={styles.listSection}>
         <div className={styles.listHeader}>
-          <h2 className={styles.listTitle}>Your notes</h2>
-          <span className={styles.counter}>{notes.length}</span>
+          <div className={styles.titleGroup}>
+            <h2 className={styles.listTitle}>Your notes</h2>
+            <span className={styles.counter}>{notes.length}</span>
+          </div>
+
+          {notes.length > 0 && (
+            <div
+              className={styles.viewToggle}
+              role="group"
+              aria-label="View mode">
+              <button
+                type="button"
+                onClick={() => setViewMode("grid")}
+                className={`${styles.toggleBtn} ${
+                  viewMode === "grid" ? styles.toggleBtnActive : ""
+                }`}
+                title="Grid view">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <rect
+                    x="2"
+                    y="2"
+                    width="5"
+                    height="5"
+                    rx="1"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                  />
+                  <rect
+                    x="9"
+                    y="2"
+                    width="5"
+                    height="5"
+                    rx="1"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                  />
+                  <rect
+                    x="2"
+                    y="9"
+                    width="5"
+                    height="5"
+                    rx="1"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                  />
+                  <rect
+                    x="9"
+                    y="9"
+                    width="5"
+                    height="5"
+                    rx="1"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                  />
+                </svg>
+              </button>
+              <button
+                type="button"
+                onClick={() => setViewMode("list")}
+                className={`${styles.toggleBtn} ${
+                  viewMode === "list" ? styles.toggleBtnActive : ""
+                }`}
+                title="List view">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path
+                    d="M2.5 4.5H13.5M2.5 8H13.5M2.5 11.5H13.5"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                  />
+                </svg>
+              </button>
+            </div>
+          )}
         </div>
 
         {notes.length === 0 ? (
@@ -28,11 +101,12 @@ const NoteList = ({ notes }) => {
             </p>
           </div>
         ) : (
-          <div className={styles.grid}>
+          <div className={viewMode === "list" ? styles.list : styles.grid}>
             {notes.map((note) => (
               <NoteItem
                 key={note.id}
                 note={note}
+                viewMode={viewMode}
                 setEditingNoteId={setEditingNoteId}
               />
             ))}
