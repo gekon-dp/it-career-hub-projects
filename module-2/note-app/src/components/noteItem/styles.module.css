@@ -1,3 +1,14 @@
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .card {
   background-color: #ffffff;
   border: 1px solid #e2e8f0;
@@ -7,6 +18,7 @@
   flex-direction: column;
   justify-content: space-between;
   gap: 16px;
+  animation: fadeSlideIn 0.25s ease-out;
   transition:
     border-color 0.2s ease,
     box-shadow 0.2s ease;
@@ -23,28 +35,26 @@
   box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
 }
 
-.editButton:disabled {
-  color: #6366f1;
-  background-color: #eef2ff;
-  cursor: default;
-}
-
 .listCard {
   flex-direction: row;
   align-items: center;
-  padding: 14px 20px;
-}
-
-.listCard .actions {
-  border-top: none;
-  padding-top: 0;
-  flex-shrink: 0;
+  gap: 24px;
+  padding: 16px 20px;
 }
 
 .content {
+  flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
+}
+
+.meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
 }
 
 .title {
@@ -54,6 +64,13 @@
   word-break: break-word;
 }
 
+.date {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
 .text {
   font-size: 0.9375rem;
   color: #475569;
@@ -61,12 +78,33 @@
   word-break: break-word;
 }
 
+.listText {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
 .actions {
   display: flex;
   justify-content: flex-end;
-  gap: 8px;
   padding-top: 12px;
   border-top: 1px solid #f1f5f9;
+}
+
+.listActions {
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  border-top: none;
+  padding-top: 0;
+  flex-shrink: 0;
+}
+
+.buttons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .button {
@@ -86,9 +124,15 @@
   color: #475569;
 }
 
-.editButton:hover {
+.editButton:hover:not(:disabled) {
   background-color: #f1f5f9;
   color: #0f172a;
+}
+
+.editButton:disabled {
+  color: #6366f1;
+  background-color: #eef2ff;
+  cursor: default;
 }
 
 .deleteButton {

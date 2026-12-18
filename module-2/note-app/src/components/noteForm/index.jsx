@@ -69,6 +69,7 @@ const NoteForm = ({ addNote, updateNote, editingNote, setEditingNoteId }) => {
         id: Date.now().toString(),
         title: note.title.trim(),
         content: note.content.trim(),
+        createdAt: new Date().toISOString(),
       });
     }
 
