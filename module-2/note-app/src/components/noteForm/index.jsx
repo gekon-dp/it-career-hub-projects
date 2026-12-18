@@ -4,9 +4,11 @@ import { addNote, updateNote } from "../../redux/actions";
 import styles from "./styles.module.css";
 
 const EMPTY_NOTE = { title: "", content: "" };
+const EMPTY_ERRORS = { title: "", content: "" };
 
 const NoteForm = ({ addNote, updateNote, editingNote, setEditingNoteId }) => {
   const [note, setNote] = useState(EMPTY_NOTE);
+  const [errors, setErrors] = useState(EMPTY_ERRORS);
 
   useEffect(() => {
     if (editingNote) {
@@ -17,7 +19,20 @@ const NoteForm = ({ addNote, updateNote, editingNote, setEditingNoteId }) => {
     } else {
       setNote(EMPTY_NOTE);
     }
+    setErrors(EMPTY_ERRORS);
   }, [editingNote]);
+
+  const validate = () => {
+    const nextErrors = { title: "", content: "" };
+    if (!note.title.trim()) {
+      nextErrors.title = "Please enter a title";
+    }
+    if (!note.content.trim()) {
+      nextErrors.content = "Note content cannot be empty";
+    }
+    setErrors(nextErrors);
+    return !nextErrors.title && !nextErrors.content;
+  };
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -25,16 +40,21 @@ const NoteForm = ({ addNote, updateNote, editingNote, setEditingNoteId }) => {
       ...prev,
       [name]: value,
     }));
+
+    if (errors[name]) {
+      setErrors((prev) => ({ ...prev, [name]: "" }));
+    }
   };
 
   const handleCancel = () => {
     setEditingNoteId(null);
     setNote(EMPTY_NOTE);
+    setErrors(EMPTY_ERRORS);
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (!note.title.trim() || !note.content.trim()) return;
+    if (!validate()) return;
 
     if (editingNote) {
       updateNote(editingNote.id, {
@@ -51,35 +71,44 @@ const NoteForm = ({ addNote, updateNote, editingNote, setEditingNoteId }) => {
     }
 
     setNote(EMPTY_NOTE);
+    setErrors(EMPTY_ERRORS);
   };
 
   return (
-    <form onSubmit={handleSubmit} className={styles.form}>
+    <form onSubmit={handleSubmit} className={styles.form} noValidate>
       <div className={styles.header}>
         <h2 className={styles.heading}>
           {editingNote ? "Edit note" : "New note"}
         </h2>
       </div>
 
-      <input
-        type="text"
-        name="title"
-        value={note.title}
-        onChange={handleChange}
-        placeholder="Note title..."
-        className={styles.input}
-        required
-      />
+      <div className={styles.field}>
+        <input
+          type="text"
+          name="title"
+          value={note.title}
+          onChange={handleChange}
+          placeholder="Note title..."
+          className={`${styles.input} ${errors.title ? styles.inputError : ""}`}
+        />
+        {errors.title && (
+          <span className={styles.errorText}>{errors.title}</span>
+        )}
+      </div>
 
-      <textarea
-        name="content"
-        value={note.content}
-        onChange={handleChange}
-        placeholder="Write your thoughts..."
-        rows={4}
-        className={styles.textarea}
-        required
-      />
+      <div className={styles.field}>
+        <textarea
+          name="content"
+          value={note.content}
+          onChange={handleChange}
+          placeholder="Write your thoughts..."
+          rows={4}
+          className={`${styles.textarea} ${errors.content ? styles.inputError : ""}`}
+        />
+        {errors.content && (
+          <span className={styles.errorText}>{errors.content}</span>
+        )}
+      </div>
 
       <div className={styles.footer}>
         {editingNote && (

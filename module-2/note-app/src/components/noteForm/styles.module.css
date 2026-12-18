@@ -102,3 +102,25 @@
   background-color: #e2e8f0;
   color: #0f172a;
 }
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.inputError {
+  border-color: #ef4444;
+  background-color: #fef2f2;
+}
+
+.inputError:focus {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.12);
+}
+
+.errorText {
+  font-size: 0.75rem;
+  color: #ef4444;
+  padding-left: 2px;
+}
