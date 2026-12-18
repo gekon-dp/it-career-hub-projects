@@ -107,6 +107,7 @@ const NoteList = ({ notes }) => {
                 key={note.id}
                 note={note}
                 viewMode={viewMode}
+                isEditing={note.id === editingNoteId}
                 setEditingNoteId={setEditingNoteId}
               />
             ))}

@@ -7,12 +7,13 @@ const NoteItem = ({
   deleteNote,
   setEditingNoteId,
   viewMode = "grid",
+  isEditing = false,
 }) => {
   return (
     <article
       className={`${styles.card} ${
         viewMode === "list" ? styles.listCard : ""
-      }`}>
+      } ${isEditing ? styles.editingCard : ""}`}>
       <div className={styles.content}>
         <h3 className={styles.title}>{note.title}</h3>
         <p className={styles.text}>{note.content}</p>
@@ -22,8 +23,9 @@ const NoteItem = ({
         <button
           type="button"
           className={`${styles.button} ${styles.editButton}`}
-          onClick={() => setEditingNoteId(note.id)}>
-          Edit
+          onClick={() => setEditingNoteId(note.id)}
+          disabled={isEditing}>
+          {isEditing ? "Editing..." : "Edit"}
         </button>
         <button
           type="button"

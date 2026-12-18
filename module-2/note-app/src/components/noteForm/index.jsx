@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { connect } from "react-redux";
 import { addNote, updateNote } from "../../redux/actions";
 import styles from "./styles.module.css";
@@ -9,6 +9,7 @@ const EMPTY_ERRORS = { title: "", content: "" };
 const NoteForm = ({ addNote, updateNote, editingNote, setEditingNoteId }) => {
   const [note, setNote] = useState(EMPTY_NOTE);
   const [errors, setErrors] = useState(EMPTY_ERRORS);
+  const formRef = useRef(null);
 
   useEffect(() => {
     if (editingNote) {
@@ -16,6 +17,7 @@ const NoteForm = ({ addNote, updateNote, editingNote, setEditingNoteId }) => {
         title: editingNote.title,
         content: editingNote.content,
       });
+      formRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
     } else {
       setNote(EMPTY_NOTE);
     }
@@ -75,7 +77,11 @@ const NoteForm = ({ addNote, updateNote, editingNote, setEditingNoteId }) => {
   };
 
   return (
-    <form onSubmit={handleSubmit} className={styles.form} noValidate>
+    <form
+      ref={formRef}
+      onSubmit={handleSubmit}
+      className={styles.form}
+      noValidate>
       <div className={styles.header}>
         <h2 className={styles.heading}>
           {editingNote ? "Edit note" : "New note"}
