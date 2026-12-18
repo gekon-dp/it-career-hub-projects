@@ -1,3 +1,6 @@
 import { createStore } from "redux";
-const store = createStore();
+import noteReducer from "./reducers";
+
+const store = createStore(noteReducer);
+
 export default store;
