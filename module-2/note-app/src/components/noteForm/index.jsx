@@ -9,19 +9,25 @@ const EMPTY_ERRORS = { title: "", content: "" };
 const NoteForm = ({ addNote, updateNote, editingNote, setEditingNoteId }) => {
   const [note, setNote] = useState(EMPTY_NOTE);
   const [errors, setErrors] = useState(EMPTY_ERRORS);
+  const [prevEditingId, setPrevEditingId] = useState(null);
   const formRef = useRef(null);
+
+  const currentEditingId = editingNote?.id ?? null;
+
+  if (currentEditingId !== prevEditingId) {
+    setPrevEditingId(currentEditingId);
+    setNote(
+      editingNote
+        ? { title: editingNote.title, content: editingNote.content }
+        : EMPTY_NOTE,
+    );
+    setErrors(EMPTY_ERRORS);
+  }
 
   useEffect(() => {
     if (editingNote) {
-      setNote({
-        title: editingNote.title,
-        content: editingNote.content,
-      });
       formRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    } else {
-      setNote(EMPTY_NOTE);
     }
-    setErrors(EMPTY_ERRORS);
   }, [editingNote]);
 
   const validate = () => {
