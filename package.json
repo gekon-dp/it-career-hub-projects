@@ -1,0 +1,8 @@
+{
+  "name": "it-career-hub-projects",
+  "private": true,
+  "engines": {
+    "npm": "please-use-pnpm",
+    "pnpm": ">=9.0.0"
+  }
+}
